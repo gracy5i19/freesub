@@ -5,62 +5,28 @@ mode: rule
 log-level: info
 proxies:
 - name: 🇷🇺 俄罗斯 (Russia) 01 - xiaohe
-  server: 46.243.234.101
-  port: 445
+  server: 222.167.237.177
+  port: 443
   udp: true
   type: vless
-  uuid: 37af0181-5598-4aad-a040-d926bcb65757
+  uuid: f4a16e97-d212-4693-aca6-156e7ae21d28
   tls: true
-  reality-opts:
-    public-key: VHWmCkZwC5XE-ctv0p8BinjoIx4SWgJUIsZPrhNf6TA
-  servername: passport.yandex.ru
-  client-fingerprint: firefox
+  servername: myrtle-sound.cdn.cachefleet.com
+  skip-cert-verify: false
   network: grpc
   grpc-opts:
-    grpc-service-name: grpc
-- name: 🇷🇺 俄罗斯 (Russia) 02 - xiaohe
-  server: 78.159.246.34
-  port: 443
-  udp: true
-  type: vless
-  uuid: 0b110f66-791c-4cf3-8c7b-a47bec212848
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: dEFU_6GUGwQ-w0iPTjLx09-h_9iV2YXEL5KZb7RSYxs
-    short-id: d9128e746fe61e20
-  servername: lts.xanka.best
-  client-fingerprint: firefox
-- name: 🇷🇺 俄罗斯 (Russia) 03 - xiaohe
-  server: 168.113.137.79
-  port: 443
-  udp: true
-  type: vless
-  uuid: ac1b4994-a9db-4b34-a5d6-70fcd0591b0a
-  tls: true
-  servername: ridge79.nookandladle.xyz
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /api/ridge/r79-nl
-    headers:
-      Host: ridge79.nookandladle.xyz
+    grpc-service-name: 86851c9f1da3ba07
 proxy-groups:
 - name: PROXIES
   type: select
   proxies:
   - AUTO
   - 🇷🇺 俄罗斯 (Russia) 01 - xiaohe
-  - 🇷🇺 俄罗斯 (Russia) 02 - xiaohe
-  - 🇷🇺 俄罗斯 (Russia) 03 - xiaohe
 - name: AUTO
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 300
   proxies:
   - 🇷🇺 俄罗斯 (Russia) 01 - xiaohe
-  - 🇷🇺 俄罗斯 (Russia) 02 - xiaohe
-  - 🇷🇺 俄罗斯 (Russia) 03 - xiaohe
 rules:
 - MATCH,PROXIES
